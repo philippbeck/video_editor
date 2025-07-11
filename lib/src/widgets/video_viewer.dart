@@ -3,9 +3,15 @@ import 'package:video_editor/src/controller.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoViewer extends StatelessWidget {
-  const VideoViewer({super.key, required this.controller, this.child});
+  const VideoViewer({
+    super.key,
+    required this.controller,
+    this.aspectRatio,
+    this.child,
+  });
 
   final VideoEditorController controller;
+  final double? aspectRatio;
   final Widget? child;
 
   @override
@@ -22,12 +28,12 @@ class VideoViewer extends StatelessWidget {
         child: Stack(
           children: [
             AspectRatio(
-              aspectRatio: controller.video.value.aspectRatio,
+              aspectRatio: aspectRatio ?? controller.video.value.aspectRatio,
               child: VideoPlayer(controller.video),
             ),
             if (child != null)
               AspectRatio(
-                aspectRatio: controller.video.value.aspectRatio,
+                aspectRatio: aspectRatio ?? controller.video.value.aspectRatio,
                 child: child,
               ),
           ],

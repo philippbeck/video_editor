@@ -54,6 +54,7 @@ mixin CropPreviewMixin<T extends StatefulWidget> on State<T> {
     VideoEditorController controller,
     TransformData transform,
     CropBoundaries boundary, {
+    double? aspectRatio,
     bool showGrid = false,
   }) {
     return SizedBox.fromSize(
@@ -63,6 +64,7 @@ mixin CropPreviewMixin<T extends StatefulWidget> on State<T> {
         transform: transform,
         child: VideoViewer(
           controller: controller,
+          aspectRatio: aspectRatio,
           child: buildPaint(
             controller,
             boundary: boundary,
