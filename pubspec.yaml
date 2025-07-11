@@ -15,14 +15,10 @@ dependencies:
   flutter:
     sdk: flutter
 
-  path: ^1.8.0 # update to `1.8.1` causes #79
-  path_provider: ^2.0.12
-  transparent_image: ^2.0.1 # show fade-in placeholder in thumbnails generation
-  video_player:
-    git:
-      url: https://github.com/frankoprifti/packages.git
-      path: packages/video_player/video_player
-      ref: feature/video-player-platform-view-support-app-facing
+  path: 1.9.1
+  path_provider: 2.1.5
+  transparent_image: 2.0.1 # show fade-in placeholder in thumbnails generation
+  video_player: 2.10.0
   video_thumbnail:
     git:
       url: https://github.com/AreenAI/video_thumbnail
@@ -32,7 +28,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^2.0.1
+  flutter_lints: 5.0.0
 
 screenshots:
   - description: 'Video editor demo'
