@@ -98,6 +98,7 @@ class _CropGridViewerState extends State<CropGridViewer> with CropPreviewMixin {
 
   Size _computeLayout() => computeLayout(
         _controller,
+        aspectRatio: widget.aspectRatio,
         margin: widget.margin,
         shouldFlipped: _controller.isRotated && widget.showGrid,
       );

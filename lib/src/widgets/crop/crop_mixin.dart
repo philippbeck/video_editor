@@ -29,11 +29,12 @@ mixin CropPreviewMixin<T extends StatefulWidget> on State<T> {
   /// original video aspect ratio
   Size computeLayout(
     VideoEditorController controller, {
+    double? aspectRatio,
     EdgeInsets margin = EdgeInsets.zero,
     bool shouldFlipped = false,
   }) {
     if (viewerSize == Size.zero) return Size.zero;
-    final videoRatio = controller.video.value.aspectRatio;
+    final videoRatio = aspectRatio ?? controller.video.value.aspectRatio;
     final size = Size(viewerSize.width - margin.horizontal,
         viewerSize.height - margin.vertical);
     if (shouldFlipped) {
