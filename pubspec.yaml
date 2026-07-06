@@ -16,9 +16,9 @@ dependencies:
     sdk: flutter
 
   path: 1.9.1
-  path_provider: 2.1.5
+  path_provider: 2.1.6
   transparent_image: 2.0.1 # show fade-in placeholder in thumbnails generation
-  video_player: 2.10.0
+  video_player: 2.11.1
   video_thumbnail:
     git:
       url: https://github.com/AreenAI/video_thumbnail
@@ -28,7 +28,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: 5.0.0
+  flutter_lints: 6.0.0
 
 screenshots:
   - description: 'Video editor demo'
