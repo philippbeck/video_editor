@@ -570,7 +570,7 @@ class _TrimSliderState extends State<TrimSlider>
       }
 
       return SizedBox(
-          width: _fullLayout.width,
+          width: contrainst.maxWidth,
           child: Stack(children: [
             NotificationListener<ScrollNotification>(
               onNotification: (scrollNotification) {
