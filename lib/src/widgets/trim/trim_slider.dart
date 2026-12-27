@@ -114,6 +114,10 @@ class _TrimSliderState extends State<TrimSlider>
   /// Save last [_scrollController] pixels position
   double _lastScrollPixels = 0;
 
+  /// Scroll position that shows the current trim, set by [_createTrimRect]
+  /// until [_applyPendingScroll] has applied it
+  double? _pendingScrollPixels;
+
   @override
   void initState() {
     super.initState();
@@ -158,8 +162,11 @@ class _TrimSliderState extends State<TrimSlider>
 
   /// Update [_rect] and the view when controller is updated
   void _updateTrim() {
-    if (widget.controller.minTrim != _getRectToTrim(_rect.left) ||
-        widget.controller.maxTrim != _getRectToTrim(_rect.right)) {
+    // converting between trim and pixels is not exact, a rounding difference is
+    // not a new trim and must not move the slider
+    bool isDifferent(double a, double b) => (a - b).abs() > 1e-9;
+    if (isDifferent(widget.controller.minTrim, _getRectToTrim(_rect.left)) ||
+        isDifferent(widget.controller.maxTrim, _getRectToTrim(_rect.right))) {
       // if trim slider is extended, set rect based on viewport with left at minimum position
       if (_isExtendTrim) {
         setState(() {
@@ -437,10 +444,33 @@ class _TrimSliderState extends State<TrimSlider>
   }
 
   void _createTrimRect() {
+    double scrollPixels = 0;
+    if (_isExtendTrim) {
+      // [_rect] is relative to the visible part of the slider, so start scrolled
+      // to the trim, or to the end if the trim lies beyond the scroll extent
+      scrollPixels = min(
+        widget.controller.minTrim * _fullLayout.width,
+        _fullLayout.width - _trimLayout.width,
+      );
+      _pendingScrollPixels = scrollPixels;
+      _lastScrollPixels = scrollPixels;
+    }
     _rect = Rect.fromPoints(
       Offset(widget.controller.minTrim * _fullLayout.width, 0.0),
       Offset(widget.controller.maxTrim * _fullLayout.width, widget.height),
-    ).shift(Offset(_horizontalMargin, 0));
+    ).shift(Offset(_horizontalMargin - scrollPixels, 0));
+  }
+
+  /// Moves the scroll view to the trim without notifying the scroll listeners,
+  /// which would change the trim and the selected cover
+  ///
+  /// Must be called while the content of the scroll view is built: the scroll
+  /// position is attached then, but not laid out yet
+  void _applyPendingScroll() {
+    final pixels = _pendingScrollPixels;
+    if (pixels == null) return;
+    _pendingScrollPixels = null;
+    _scrollController.position.correctPixels(pixels);
   }
 
   //----//
@@ -598,10 +628,13 @@ class _TrimSliderState extends State<TrimSlider>
                         child: SizedBox(
                           height: widget.height,
                           width: _fullLayout.width,
-                          child: ThumbnailSlider(
-                            controller: widget.controller,
-                            height: widget.height,
-                          ),
+                          child: Builder(builder: (_) {
+                            _applyPendingScroll();
+                            return ThumbnailSlider(
+                              controller: widget.controller,
+                              height: widget.height,
+                            );
+                          }),
                         ),
                       ),
                       if (widget.child != null)
